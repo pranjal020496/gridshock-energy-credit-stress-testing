@@ -1,0 +1,13 @@
+{
+  "project": "GridShock \u2014 Energy-to-Credit Stress Testing",
+  "selected_forecast_model": "sarimax",
+  "forecast_holdout_rmse": 7.487029237155105,
+  "borrowers": 3500,
+  "simulations_per_scenario": 2500,
+  "scenarios": 4,
+  "worst_scenario": "Prolonged energy shock",
+  "worst_scenario_expected_loss_eur": 103831119.55587527,
+  "worst_scenario_var_99_eur": 189522801.4233818,
+  "report": "artifacts/reports/stress_test_report.html",
+  "executive_summary": "artifacts/reports/executive_summary.md"
+}

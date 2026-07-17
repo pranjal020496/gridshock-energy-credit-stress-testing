@@ -1,0 +1,15 @@
+name: Renewables relief
+slug: renewables_relief
+narrative: Faster renewable penetration lowers electricity prices while rates and industrial activity remain broadly stable.
+energy:
+  peak_multiplier: 0.82
+  shock_start_month: 1
+  duration_months: 18
+  decay_months: 6
+  volatility_multiplier: 0.80
+rates:
+  shift_basis_points: -50
+  volatility_basis_points: 12
+industry:
+  cumulative_change: 0.025
+  volatility: 0.010

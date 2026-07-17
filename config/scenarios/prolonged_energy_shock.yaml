@@ -1,0 +1,15 @@
+name: Prolonged energy shock
+slug: prolonged_energy_shock
+narrative: An 18-month electricity-price shock with tighter financing conditions and weaker industrial demand.
+energy:
+  peak_multiplier: 1.55
+  shock_start_month: 2
+  duration_months: 18
+  decay_months: 6
+  volatility_multiplier: 1.45
+rates:
+  shift_basis_points: 150
+  volatility_basis_points: 30
+industry:
+  cumulative_change: -0.06
+  volatility: 0.020

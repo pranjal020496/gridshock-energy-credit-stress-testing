@@ -1,0 +1,168 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GridShock — Energy-to-Credit Stress Testing</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #f4f6f8; color: #17202a; }
+main { max-width: 1120px; margin: 36px auto; background: white; padding: 42px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+h1, h2 { margin-bottom: 8px; }
+.question { border-left: 6px solid #596b7a; background: #eef2f5; padding: 16px 20px; font-weight: 700; font-size: 1.08rem; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0; }
+.metric { padding: 16px; background: #f7f8fa; border: 1px solid #e4e8ec; }
+.metric span { display: block; font-size: .8rem; color: #607080; }
+.metric strong { font-size: 1.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0 28px; }
+th, td { border-bottom: 1px solid #dde3e8; padding: 9px; text-align: left; }
+th { background: #f4f6f8; }
+img { width: 100%; margin: 10px 0 28px; }
+.note { font-size: .9rem; color: #5f6b76; }
+</style>
+</head>
+<body><main>
+<h1>GridShock — Energy-to-Credit Stress Testing</h1>
+<p class="question">How would a prolonged energy-price shock affect SME cash flow and the bank’s credit losses?</p>
+<p>GridShock forecasts electricity prices, translates energy, rate and demand shocks into borrower cash flow and probability of default, and simulates the resulting portfolio-loss distribution.</p>
+
+<h2>Executive result</h2>
+<div class="metrics">
+<div class="metric"><span>Worst scenario</span><strong>Prolonged energy shock</strong></div>
+<div class="metric"><span>Expected loss</span><strong>€103.83m</strong></div>
+<div class="metric"><span>99% loss</span><strong>€189.52m</strong></div>
+<div class="metric"><span>Increase vs baseline</span><strong>95%</strong></div>
+</div>
+
+<h2>Forecast model comparison</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>mae</th>
+      <th>rmse</th>
+      <th>smape_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>sarimax</td>
+      <td>6.592</td>
+      <td>7.487</td>
+      <td>11.206</td>
+    </tr>
+    <tr>
+      <td>seasonal_naive</td>
+      <td>36.093</td>
+      <td>50.008</td>
+      <td>40.517</td>
+    </tr>
+  </tbody>
+</table>
+<img src="../figures/forecast_comparison.png" alt="Forecast comparison">
+
+<h2>Scenario comparison</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>scenario</th>
+      <th>expected_loss_eur</th>
+      <th>var_99_eur</th>
+      <th>mean_default_rate</th>
+      <th>mean_covenant_breach_rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Prolonged energy shock</td>
+      <td>1.038311e+08</td>
+      <td>1.895228e+08</td>
+      <td>0.0674</td>
+      <td>0.2271</td>
+    </tr>
+    <tr>
+      <td>Recession and higher rates</td>
+      <td>8.291844e+07</td>
+      <td>1.443237e+08</td>
+      <td>0.0549</td>
+      <td>0.1794</td>
+    </tr>
+    <tr>
+      <td>Baseline forecast</td>
+      <td>5.334324e+07</td>
+      <td>7.503027e+07</td>
+      <td>0.0373</td>
+      <td>0.0633</td>
+    </tr>
+    <tr>
+      <td>Renewables relief</td>
+      <td>4.624292e+07</td>
+      <td>6.330381e+07</td>
+      <td>0.0332</td>
+      <td>0.0411</td>
+    </tr>
+  </tbody>
+</table>
+<img src="../figures/scenario_losses.png" alt="Scenario losses">
+<img src="../figures/energy_fan_chart.png" alt="Energy simulation fan chart">
+
+<h2>Sector concentration in the worst scenario</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sector</th>
+      <th>exposure_eur</th>
+      <th>stressed_pd</th>
+      <th>stressed_expected_loss_eur</th>
+      <th>share_of_stressed_loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Metal Processing</td>
+      <td>8.437318e+08</td>
+      <td>0.0820</td>
+      <td>3.645677e+07</td>
+      <td>0.3508</td>
+    </tr>
+    <tr>
+      <td>Cold Storage</td>
+      <td>3.931307e+08</td>
+      <td>0.1416</td>
+      <td>3.066488e+07</td>
+      <td>0.2951</td>
+    </tr>
+    <tr>
+      <td>Logistics</td>
+      <td>5.475735e+08</td>
+      <td>0.0522</td>
+      <td>1.508841e+07</td>
+      <td>0.1452</td>
+    </tr>
+    <tr>
+      <td>Retail</td>
+      <td>3.354354e+08</td>
+      <td>0.0538</td>
+      <td>9.178839e+06</td>
+      <td>0.0883</td>
+    </tr>
+    <tr>
+      <td>Bakery &amp; Food</td>
+      <td>2.684515e+08</td>
+      <td>0.0567</td>
+      <td>8.177449e+06</td>
+      <td>0.0787</td>
+    </tr>
+    <tr>
+      <td>IT &amp; Professional Services</td>
+      <td>3.579201e+08</td>
+      <td>0.0301</td>
+      <td>4.359104e+06</td>
+      <td>0.0419</td>
+    </tr>
+  </tbody>
+</table>
+<img src="../figures/sector_losses.png" alt="Sector losses">
+
+<p class="note">Synthetic case study. Results are illustrative and must not be used for lending, pricing, market forecasting or regulatory reporting.</p>
+</main></body></html>
+        

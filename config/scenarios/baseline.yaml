@@ -1,0 +1,15 @@
+name: Baseline forecast
+slug: baseline
+narrative: Central forecast without an additional management stress overlay.
+energy:
+  peak_multiplier: 1.00
+  shock_start_month: 1
+  duration_months: 1
+  decay_months: 1
+  volatility_multiplier: 1.00
+rates:
+  shift_basis_points: 0
+  volatility_basis_points: 15
+industry:
+  cumulative_change: 0.00
+  volatility: 0.012

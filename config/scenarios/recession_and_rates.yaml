@@ -1,0 +1,15 @@
+name: Recession and higher rates
+slug: recession_and_rates
+narrative: A demand-led downturn with persistent rates and a moderate energy-price increase.
+energy:
+  peak_multiplier: 1.20
+  shock_start_month: 1
+  duration_months: 12
+  decay_months: 6
+  volatility_multiplier: 1.20
+rates:
+  shift_basis_points: 225
+  volatility_basis_points: 35
+industry:
+  cumulative_change: -0.095
+  volatility: 0.025

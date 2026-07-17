@@ -1,0 +1,84 @@
+{
+  "fast_mode": false,
+  "config": {
+    "project": {
+      "name": "GridShock \u2014 Energy-to-Credit Stress Testing",
+      "currency": "EUR"
+    },
+    "data": {
+      "random_seed": 42,
+      "macro_start": "2017-01-31",
+      "macro_end": "2025-12-31",
+      "n_borrowers": 3500,
+      "forecast_horizon_months": 24,
+      "test_months": 24
+    },
+    "forecast": {
+      "sarimax_order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "exogenous_features": [
+        "gas_price_index",
+        "electricity_load_index",
+        "renewable_share",
+        "heating_degree_days"
+      ]
+    },
+    "simulation": {
+      "n_simulations": 2500,
+      "random_seed": 73,
+      "confidence_levels": [
+        0.95,
+        0.99
+      ],
+      "correlation_matrix": [
+        [
+          1.0,
+          0.35,
+          -0.45
+        ],
+        [
+          0.35,
+          1.0,
+          -0.3
+        ],
+        [
+          -0.45,
+          -0.3,
+          1.0
+        ]
+      ]
+    },
+    "reporting": {
+      "top_sectors": 6,
+      "annualisation_months": 12
+    }
+  },
+  "scenario_slugs": [
+    "baseline",
+    "prolonged_energy_shock",
+    "recession_and_rates",
+    "renewables_relief"
+  ],
+  "outputs": {
+    "project": "GridShock \u2014 Energy-to-Credit Stress Testing",
+    "selected_forecast_model": "sarimax",
+    "forecast_holdout_rmse": 7.487029237155105,
+    "borrowers": 3500,
+    "simulations_per_scenario": 2500,
+    "scenarios": 4,
+    "worst_scenario": "Prolonged energy shock",
+    "worst_scenario_expected_loss_eur": 103831119.55587527,
+    "worst_scenario_var_99_eur": 189522801.4233818,
+    "report": "artifacts/reports/stress_test_report.html",
+    "executive_summary": "artifacts/reports/executive_summary.md"
+  }
+}
